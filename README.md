@@ -5,7 +5,7 @@
   <img alt="eCoSim" src="docs/readme-images/wordmark-light.png" width="320">
 </picture>
 
-**A co-simulation platform for sector-coupled energy systems analysis.**
+**A co-simulation framework for sector-coupled energy systems analysis.**
 
 [![tests](https://img.shields.io/github/actions/workflow/status/eASiMOV/eCoSim/tests.yml?branch=main&label=tests&style=flat)](https://github.com/eASiMOV/eCoSim/actions/workflows/tests.yml?query=branch%3Amain)
 [![docs](https://img.shields.io/github/actions/workflow/status/eASiMOV/eCoSim/docs.yml?branch=main&label=docs&style=flat)](https://ecosim.easimov.com/docs)
