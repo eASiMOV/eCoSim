@@ -13,6 +13,7 @@ from ecosim_server.config.simulation_config import ClientSimulatorConfig, Simula
 
 from ecosim.check.checked_simulator import CheckedSimulator
 from ecosim.check.findings import Findings
+from ecosim.check.loop_check import loop_problems
 from ecosim.check.manual_start_check import manual_start_warnings
 from ecosim.check.server_side_check import ServerSideCheck
 from ecosim.check.simulation_config_check import SimulationConfigCheck
@@ -53,6 +54,10 @@ class SimulationCheck:
             findings.add(simulation_config_check.findings)
             findings.add(server_side.findings)
             findings.problems += SimulationCheck._shared_result_file_problems(simulation=simulation, server_side=server_side)
+            if server_side.simulation_config is not None:
+                findings.problems += [
+                    f"{simulation.simulation_config}: {problem}" for problem in loop_problems(simulation_config=server_side.simulation_config)
+                ]
             findings.add(findings_of_the_simulators)
             findings.warnings += manual_start_warnings(server_config_file=simulation.server_config, simulators=simulators)
         return SimulationCheck(
