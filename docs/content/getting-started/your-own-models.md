@@ -58,6 +58,7 @@ To connect an input to an output with another name, add `--connect INPUT=OUTPUT`
 
 Models that need each other's outputs in the same step form a loop, so no model can take a step first. When
 `ecosim new` finds a loop, it writes nothing, names the models in the loop and suggests the inputs to delay.
+`ecosim check` finds a loop in an existing `simulation.json` in the same way.
 
 Break the loop with `--logical-delay INPUT`. The input then gets the value of the previous step. In the first step
 it gets the start value of the FMU, or the value after `=`, like `--logical-delay controller.T=293.15`. An input
